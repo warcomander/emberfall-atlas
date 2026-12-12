@@ -1,0 +1,1 @@
+{"description":"Emberfall Atlas — 48 mazes, 8 worlds, colored keys, portals, switches, wardens and a map that fills. A make.fun maze game entry.","name":"emberfall-atlas","private":true,"scripts":{"serve":"node serve.ts","test":"node tests/wintest.mjs"},"type":"module"}
