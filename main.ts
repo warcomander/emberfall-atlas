@@ -4,7 +4,7 @@
 // writes dossier.json with the kit's vendored buildDossier library,
 // byte for byte the way the gate rebuilds it.
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -28,9 +28,18 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
+const atlasShotCount = existsSync(join(out, 'screenshots'))
+  ? readdirSync(join(out, 'screenshots')).filter((name) => name.endsWith('.jpg')).length
+  : 0;
+const atlasWorlds = 8;
+const atlasMazes = 48;
+
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log('Emberfall Atlas: game/, screenshots/ and dossier.json written to', out);
+  console.log(
+    `Emberfall Atlas: ${atlasMazes} mazes, ${atlasWorlds} worlds, ${atlasShotCount} screenshots, dossier.json written to`,
+    out,
+  );
 } catch (err) {
   if (err instanceof DossierError) {
     console.error('Emberfall Atlas: dossier refused:', err.message);
